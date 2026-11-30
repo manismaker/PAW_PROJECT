@@ -81,14 +81,14 @@ $respon_saya = getResponByUser($id_user_login);
                 endforeach; 
             else : 
             ?>
-            <tr>
-                <td colspan="6" style="text-align: center;">Belum ada diskusi.</td>
+            <tr class="tengah">
+                <td colspan="6" >Belum ada diskusi.</td>
             </tr>
             <?php endif; ?>
         </table>
     </div>
 
-    <hr style="margin: 40px ">
+    <hr>
 
     <h2>Respon Saya</h2>
     <p>Daftar respon diskusi yang telah Anda buat.</p>
@@ -120,8 +120,8 @@ $respon_saya = getResponByUser($id_user_login);
                 endforeach; 
             else : 
             ?>
-            <tr>
-                <td colspan="5" style="text-align: center;">Belum ada respon.</td>
+            <tr class="tengah">
+                <td colspan="5">Belum ada respon.</td>
             </tr>
             <?php endif; ?>
 

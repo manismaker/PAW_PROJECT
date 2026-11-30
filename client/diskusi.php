@@ -77,14 +77,14 @@ $diskusi_saya = getDiskusiByUser($id_user_login);
                 endforeach; 
             else : 
             ?>
-            <tr>
-                <td colspan="5" style="text-align: center;">Belum ada diskusi.</td>
+            <tr class="tengah">
+                <td colspan="5" >Belum ada diskusi.</td>
             </tr>
             <?php endif; ?>
         </table>
     </div>
 
-    <hr style="margin: 40px">
+    <hr>
 
 
     <h2>Diskusi Saya</h2>
@@ -121,8 +121,8 @@ $diskusi_saya = getDiskusiByUser($id_user_login);
                 endforeach; 
             else : 
             ?>
-            <tr>
-                <td colspan="5" style="text-align: center;">Belum ada diskusi.</td>
+            <tr class="tengah">
+                <td colspan="5">Belum ada diskusi.</td>
             </tr>
             <?php endif; ?>
 
