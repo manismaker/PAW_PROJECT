@@ -1,22 +1,25 @@
 <?php
-include "../validasi/permission.php";
-include "../config/koneksi.php";
-include "../validasi/validasi_inputan.php";
+include "../validasi/permission.php";       // Mengecek status login & memulai session
+include "../config/koneksi.php";            // Menghubungkan ke database (variabel $dbc)
+include "../validasi/validasi_inputan.php"; // Memuat fungsi getTopik() dan tambah_diskusi()
 
+// Variabel penampung pesan kesalahan (error)
 $pesan_error = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan'])) {
+    // Mengambil dan membersihkan spasi berlebih pada input form
     $judul        = trim($_POST['judul'] ?? '');
     $id_topik     = $_POST['kategori'] ?? ''; 
     $isi_aspirasi = trim($_POST['isi_diskusi'] ?? '');
-    $id_user      = $_SESSION['id'] ?? 0;     
+    $id_user      = $_SESSION['id'] ?? 0; // Mengambil ID user yang sedang login
 
-    // Validasi sederhana agar tidak kosong
+    // Validasi sederhana: memastikan seluruh kolom wajib tidak kosong
     if (empty($judul) || empty($id_topik) || empty($isi_aspirasi)) {
         $pesan_error = "Semua kolom wajib diisi!";
-    }// Panggil fungsi tambah_diskusi yang sudah kita buat 
-    else {
+    } else {
+        // Memanggil fungsi tambah_diskusi() untuk menyimpan data ke database
         $sukses = tambah_diskusi($judul, $isi_aspirasi, $id_topik, $id_user);
-        // Jika berhasil disimpan, alihkan kembali ke halaman diskusi
+        
+        // Jika berhasil disimpan, alihkan kembali ke halaman daftar diskusi
         if ($sukses) {
             header("location: diskusi.php");
             exit();

@@ -1,40 +1,46 @@
 <?php
-include "../validasi/permission.php";
-include "../config/koneksi.php";
-include "../validasi/validasi_inputan.php";
+include "../validasi/permission.php";       // Mengecek status login & memulai session
+include "../config/koneksi.php";            // Menghubungkan ke database (variabel $dbc)
+include "../validasi/validasi_inputan.php"; // Memuat fungsi validasi & query update_respon()
 
-$error1 = "";
-// Ubah bagian ini
+// Mengambil ID diskusi, ID user dari session, dan ID respon (mendukung parameter GET maupun POST)
 $id_diskusi = $_GET['id_diskusi'] ?? $_POST['id_diskusi'] ?? null;
-$id_user = $_SESSION['id'] ?? null;
-$id_respon = $_GET['id_respon'] ?? $_POST['id_respon'] ?? null;
+$id_user    = $_SESSION['id'] ?? null;
+$id_respon  = $_GET['id_respon'] ?? $_POST['id_respon'] ?? null;
 
-
-$error = [];
+// Variabel penampung pesan kesalahan (error)
+$error  = [];
 $error1 = "";
 
-if($_SERVER['REQUEST_METHOD'] === 'POST'){
-    $isi_respon = $_POST['isi_respon'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $isi_respon = $_POST['isi_respon'] ?? '';
 
-    if($isi_respon == ""){
+    // Validasi awal: memastikan teks tanggapan tidak kosong
+    if ($isi_respon == "") {
         $error1 = "Update tidak boleh kosong";
-    }else{
+    } else {
+        // Menjalankan fungsi validasi tanggapan
         validateTanggapan($error, $isi_respon);
-        try{
-        update_respon($isi_respon, $id_diskusi, $id_user, $id_respon);
+        
+        try {
+            // Memperbarui data respon di database
+            update_respon($isi_respon, $id_diskusi, $id_user, $id_respon);
 
-        header("Location: diskusi.php?id_diskusi=$id_diskusi&status=sukses");
-        exit();
-    }catch(PDOException $ex){
-        $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
-        error_log($ex->getMessage());
-    }
+            // Redirect kembali ke halaman detail diskusi dengan status sukses
+            header("Location: diskusi.php?id_diskusi=" . urlencode($id_diskusi) . "&status=sukses");
+            exit();
+        } catch (PDOException $ex) {
+            // Mencatat error database ke log server demi keamanan
+            $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
+            error_log($ex->getMessage());
+        }
     }
 }
 
 try {
+    // Mengambil data respon beserta detail diskusi, kategori/topik, dan pemilik respon
     $statement = $dbc->prepare("SELECT 
-                                    r.id_user AS pemilik_respon, /* <-- TAMBAHKAN INI */
+                                    r.id_user AS pemilik_respon, -- ID user pembuat respon untuk cek hak akses
                                     d.id_diskusi,
                                     d.judul,
                                     t.nama_topik AS kategori,
@@ -56,14 +62,13 @@ try {
     $statement->execute();
     $Data_diskusi = $statement->fetch(PDO::FETCH_ASSOC);
 
-    // Jika data tidak ditemukan
+    // Jika data respon tidak ditemukan di database, kembalikan ke halaman diskusi
     if (!$Data_diskusi) {
         header("Location: diskusi.php");
         exit();
     }
 
-    // --- TAMBAHKAN BLOK PENGECEKAN INI ---
-    // Jika ID pembuat respon tidak sama dengan ID user yang sedang login
+    // Validasi otorisasi (keamanan): pastikan user yang login adalah pemilik asli respon tersebut
     if ($Data_diskusi['pemilik_respon'] != $id_user) {
         header("Location: diskusi.php?status=akses_ditolak");
         exit();
@@ -72,7 +77,6 @@ try {
     $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
     error_log($ex->getMessage());
 }
-
 ?>
 
 <!DOCTYPE html>

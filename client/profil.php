@@ -1,20 +1,25 @@
 <?php 
-include "../validasi/permission.php";
-include "../config/koneksi.php";
-include "../validasi/validasi_inputan.php";
+include "../validasi/permission.php";       // Mengecek status login & memulai session
+include "../config/koneksi.php";            // Menghubungkan ke database (variabel $dbc)
+include "../validasi/validasi_inputan.php"; // Memuat fungsi-fungsi validasi form
 
+// Mengambil ID user yang sedang login dari session
 $user_id = $_SESSION['id'];
+
+// Variabel penampung pesan notifikasi (error dan sukses)
 $error1 = "";
 $sukses = "";
 
-// 2. Proses UPDATE data jika form disubmit (diletakkan sebelum SELECT agar data langsung ter-refresh)
+// Diletakkan sebelum query SELECT agar jika ada error validasi, proses tetap lanjut ke bawah
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Mengambil data inputan dari form edit profil
     $nama_lengkap = $_POST['nama'] ?? '';
     $username     = $_POST['username'] ?? '';
     $email        = $_POST['email'] ?? '';
     $telepon      = $_POST['no_telepon'] ?? '';
     $alamat       = $_POST['alamat'] ?? '';
 
+    // Menjalankan validasi untuk masing-masing field input
     $error = [];
     nama_lengkap($error, $_POST, 'nama');
     username($error, $_POST, 'username');
@@ -23,45 +28,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     alamat($error, $_POST, 'alamat');
 
     if (!empty($error)) {
+        // Jika terdapat kesalahan validasi, set pesan error umum
         $error1 = "Perubahan profil gagal, pastikan semua input diisi dengan benar.";
     } else {
         try {
-            $statement = $dbc->prepare("UPDATE user SET nama_lengkap = :nama_lengkap, nama = :username, email = :email, no_telepon = :no_telepon, alamat = :alamat WHERE id_user = :id_user");
+            // Menyiapkan prepared statement untuk memperbarui data user di database
+            $statement = $dbc->prepare("UPDATE user 
+                                        SET nama_lengkap = :nama_lengkap, 
+                                            nama = :username, 
+                                            email = :email, 
+                                            no_telepon = :no_telepon, 
+                                            alamat = :alamat 
+                                        WHERE id_user = :id_user");
+            
+            // Binding parameter untuk mencegah SQL Injection
             $statement->bindValue(':nama_lengkap', $nama_lengkap);
             $statement->bindValue(':username', $username);
             $statement->bindValue(':email', $email);
             $statement->bindValue(':no_telepon', $telepon);
             $statement->bindValue(':alamat', $alamat);
             $statement->bindValue(':id_user', $user_id);
+            
+            // Eksekusi query update ke database
             $statement->execute();
 
+            // Alihkan kembali ke halaman profil dengan parameter status sukses
             header("Location: profil.php?status=sukses");
             exit();
         } catch (PDOException $ex) {
+            // Menangani error database dan mencatat detail error ke log server
             $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
             error_log("Error Update Profil: " . $ex->getMessage());
         }
     }
 }
 
-// 3. Ambil data spesifik 1 user berdasarkan user_id yang sedang login
+
 try {
+    // Mengambil data 1 user secara spesifik berdasarkan ID yang tersimpan di session
     $stmt_user = $dbc->prepare("SELECT * FROM user WHERE id_user = :id_user LIMIT 1");
     $stmt_user->bindValue(':id_user', $user_id);
     $stmt_user->execute();
     $Data_user = $stmt_user->fetch(PDO::FETCH_ASSOC);
 
-    // Jika data user tidak ditemukan di database
+    // Jika data user tidak ditemukan di database (misal akun terhapus), paksa logout
     if (!$Data_user) {
         session_destroy();
         header("Location: ../login.php");
         exit();
     }
 } catch (PDOException $ex) {
+    // Menghentikan eksekusi halaman jika gagal mengambil data profil awal
     die("Gagal mengambil data profil.");
 }
-
-// Tampung ke variabel agar mudah dipanggil di HTML
+// Menampung hasil query ke variabel singkat agar mudah dicetak pada value input HTML
 $lengkap = $Data_user['nama_lengkap'] ?? '';
 $user    = $Data_user['nama'] ?? '';
 $mail    = $Data_user['email'] ?? '';

@@ -1,10 +1,14 @@
 <?php
 
+    // Memulai session untuk menyimpan informasi pengguna.
     session_start();
 
+    // Menghubungkan program dengan database dan memanggil fungsi validasi input.
     include "config/koneksi.php";
     include "validasi/validasi_inputan.php";
 
+    // Mengecek apakah pengguna sudah login.
+    // Jika sudah, pengguna langsung diarahkan ke dashboard sesuai status akunnya.
     if(isset($_SESSION['login'])) {
         if($_SESSION['status'] === 'expert'){
             header("location: expert/dashboard.php");
@@ -15,11 +19,15 @@
         }
     }
 
-    
+    // Menyiapkan variabel untuk menyimpan pesan error dan hasil validasi.
     $error1 = "";
     $error = [];
 
+    // Mengecek apakah form dikirim menggunakan metode POST.
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
+
+        // Mengambil semua data yang dikirim dari form pendaftaran.
+        // Jika data tidak tersedia, maka nilainya menjadi string kosong.
         $nama_lengkap = $_POST['nama_lengkap'] ?? '';
         $email = $_POST['email'] ?? '';
         $telepon = $_POST['no_telepon'] ?? '';
@@ -28,6 +36,8 @@
         $alamat = $_POST['alamat'] ?? '';
         $role = $_POST['role'] ?? '';
 
+        // Memeriksa setiap input menggunakan fungsi validasi.
+        // Jika input tidak sesuai aturan, error akan disimpan ke array $error.
         nama_lengkap($error, $_POST, 'nama_lengkap');
         email($error, $_POST, 'email');
         no_telepon($error, $_POST, 'no_telepon');
@@ -36,13 +46,23 @@
         role($error, $_POST, 'role');
         alamat($error, $_POST, 'alamat');
 
+        // Jika terdapat error validasi, pendaftaran tidak dilanjutkan.
         if(!empty($error)){
             $error1 = "Daftar gagal, input dengan benar";
+
+        // Jika semua input valid, lanjutkan proses menyimpan data.
         }else{
+
+            // Mengubah password menjadi hash SHA-256 sebelum disimpan ke database.
             $hashPW = hash('sha256', $passwd);
 
+            // try digunakan untuk menjalankan proses yang berpotensi mengalami error.
             try{
+
+                // Menyiapkan query SQL untuk memasukkan data pengguna baru ke tabel user.
                 $statement = $dbc->prepare("INSERT INTO user (nama, email, password, status, alamat, no_telepon, nama_lengkap) VALUES (:nama, :email, :password, :status, :alamat, :no_telepon, :nama_lengkap)");
+
+                // Mengisi setiap placeholder query dengan data dari form.
                 $statement->bindValue(':nama_lengkap', $nama_lengkap);
                 $statement->bindValue(':nama', $username);
                 $statement->bindValue(':email', $email);
@@ -51,21 +71,31 @@
                 $statement->bindValue(':status', $role);
                 $statement->bindValue(':alamat', $alamat);
 
+                // Menjalankan query untuk menyimpan data pengguna ke database.
                 $statement->execute();
+
+                // Jika pendaftaran berhasil, pengguna diarahkan ke halaman login.
                 header("location: login.php");
                 exit;
+
+            // Menangani error jika proses penyimpanan ke database gagal.
             }catch(PDOException $ex){
+
+                // Kode 23000 biasanya menandakan data melanggar aturan database,
+                // misalnya username atau email yang sudah digunakan.
                 if($ex->getCode() == 23000){
                     $error1 = "Email atau username sudah digunakan.";
                 }else{
+                    // Menampilkan pesan umum jika terjadi error lainnya.
                     $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
                 }
+
+                // Menyimpan detail error ke log untuk diperiksa oleh programmer.
                 error_log($ex->getMessage());
             }
         }
     }
-
-
+    
 ?>
 
 
@@ -86,7 +116,7 @@
     <h2>Daftar Akun</h2>
     <p>Buat akun untuk bergabung dalam forum Aspirasi Daerah.</p>
 
-    <span><?= $error1?></span>
+    <span class="profil-error"><?= $error1?></span>
 
     <div class="form-daftar">
         <form method="POST" action="register.php">

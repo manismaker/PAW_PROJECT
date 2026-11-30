@@ -1,54 +1,62 @@
 <?php
-// Pastikan session_start() sudah dipanggil di dalam permission.php
-include "../validasi/permission.php";
-include "../config/koneksi.php";
-include "../validasi/validasi_inputan.php";
+include "../validasi/permission.php";     // Mengecek hak akses & status login pengguna
+include "../config/koneksi.php";          // Menghubungkan ke database (variabel $dbc)
+include "../validasi/validasi_inputan.php"; // Memuat fungsi validasi & query CRUD
 
+// Mengambil ID diskusi dari parameter URL (?id_diskusi=...) dan ID user dari session
 $id_diskusi = $_GET['id_diskusi'] ?? null;
-$id_user = $_SESSION['id'] ?? $_SESSION['id_user'] ?? null;
+$id_user    = $_SESSION['id'] ?? $_SESSION['id_user'] ?? null;
 
-// Pastikan id_diskusi valid dan user sudah login
+// Validasi awal: jika tidak ada ID diskusi atau user belum login, arahkan kembali ke halaman diskusi
 if (!$id_diskusi || !$id_user) {
     header("Location: diskusi.php");
     exit();
 }
 
+// Variabel penampung pesan kesalahan (error)
 $error1 = "";
-$error = [];
+$error  = [];
 
-// Proses saat form dikirim (POST)
+//pengecekan apakah sudah klik
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Mengambil dan membersihkan spasi berlebih dari input textarea
     $tanggapan = trim($_POST['isi_respon'] ?? '');
+    
+    // Validasi apakah tanggapan kosong atau tidak
     validateTanggapan($error, $tanggapan);
 
     if (!empty($error)) {
+        // Set pesan error jika validasi gagal
         $error1 = "Anda harus mengisi tanggapan sebelum mengirim.";
     } else {
         try {
-            // Pastikan fungsi tambah_respon memiliki akses ke $dbc (atau kirimkan sebagai parameter)
+            // Menyimpan tanggapan baru ke database melalui fungsi tambah_respon()
             tambah_respon($tanggapan, $id_diskusi, $id_user);
             
-            // Gunakan urlencode untuk keamanan parameter URL
+            // Redirect kembali ke halaman detail diskusi dengan status sukses
             header("Location: diskusi.php?id_diskusi=" . urlencode($id_diskusi) . "&status=sukses");
             exit();
         } catch (PDOException $ex) {
+            // Mencatat detail error database ke log server demi keamanan
             error_log("Gagal menambah tanggapan: " . $ex->getMessage());
             $error1 = "Terjadi kesalahan saat menyimpan tanggapan.";
         }
     }
 }
 
-// Ambil detail diskusi yang akan direspon (tanpa JOIN ke tabel respon)
 try {
+    // Mengambil informasi diskusi, nama kategori/topik, dan nama pengirim
     $statement = $dbc->prepare("SELECT diskusi.*, topik.nama_topik, user.nama 
         FROM diskusi 
         JOIN topik ON diskusi.id_topik = topik.id_topik 
         JOIN user ON diskusi.id_user = user.id_user 
         WHERE diskusi.id_diskusi = :id_diskusi");
+    
     $statement->bindValue(':id_diskusi', $id_diskusi);
     $statement->execute();
     $Data_diskusi = $statement->fetch(PDO::FETCH_ASSOC);
 
+    // Jika ID diskusi tidak ditemukan di database, kembalikan ke daftar diskusi
     if (!$Data_diskusi) {
         header("Location: diskusi.php");
         exit();

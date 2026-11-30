@@ -1,21 +1,26 @@
 <?php
-include "../validasi/permission.php";
-include "../config/koneksi.php";
-include "../validasi/validasi_inputan.php";
+include "../validasi/permission.php";       // Mengecek status login & memulai session
+include "../config/koneksi.php";            // Menghubungkan ke database (variabel $dbc)
+include "../validasi/validasi_inputan.php"; // Memuat fungsi-fungsi validasi & helper
 
+// Mengambil ID diskusi dari parameter URL (GET) maupun form (POST)
 $id_diskusi = $_GET['id_diskusi'] ?? $_POST['id_diskusi'] ?? null;
 
-
-
+// Variabel penampung pesan kesalahan (error)
 $error1 = "";
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $judul = $_POST['judul'] ?? '';
-    $kategori = $_POST['kategori'] ?? '';
+    // Mengambil data inputan dari form edit diskusi
+    $judul        = $_POST['judul'] ?? '';
+    $kategori     = $_POST['kategori'] ?? '';
     $isi_aspirasi = $_POST['isi_diskusi'] ?? '';
-    if($judul == "" || $kategori == "" || $isi_aspirasi == ""){
+
+    // Validasi sederhana: memastikan tidak ada kolom input yang dibiarkan kosong
+    if ($judul == "" || $kategori == "" || $isi_aspirasi == "") {
         $error1 = "Diantara inputan tidak boleh ada yang kosong";
-    }else{
+    } else {
         try {
+            // Menyiapkan prepared statement untuk memperbarui data diskusi di database
             $statement = $dbc->prepare("UPDATE diskusi 
                                         SET judul = :judul, 
                                             id_topik = :id_topik, 
@@ -23,37 +28,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             tanggal = NOW()
                                         WHERE id_diskusi = :id_diskusi");
 
+            // Binding parameter untuk mencegah serangan SQL Injection
             $statement->bindValue(':id_diskusi', $id_diskusi);
             $statement->bindValue(':judul', $judul);
             $statement->bindValue(':id_topik', $kategori);
             $statement->bindValue(':isi_aspirasi', $isi_aspirasi);
 
+            // Eksekusi query update ke database
             $statement->execute();
 
+            // Alihkan kembali ke halaman daftar diskusi dengan parameter status sukses
             header("Location: diskusi.php?id_diskusi=" . urlencode($id_diskusi) . "&status=sukses");
             exit();
 
         } catch (PDOException $ex) {
+            // Menangani error database dan mencatat detail error ke log server
             $error1 = "Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
             error_log("Error Update Diskusi: " . $ex->getMessage());
         }
     }
 }
 
-try{
-    $statement = $dbc->prepare("SELECT * FROM diskusi JOIN topik ON diskusi.id_topik = topik.id_topik WHERE id_diskusi = :id_diskusi");
-    $statement->bindValue('id_diskusi', $id_diskusi);
+try {
+    // Mengambil data diskusi beserta nama topiknya berdasarkan id_diskusi
+    $statement = $dbc->prepare("SELECT * FROM diskusi 
+                                JOIN topik ON diskusi.id_topik = topik.id_topik 
+                                WHERE id_diskusi = :id_diskusi");
+    $statement->bindValue(':id_diskusi', $id_diskusi);
     $statement->execute();
     $data_diskusi = $statement->fetch(PDO::FETCH_ASSOC);
 
-    if(!$data_diskusi){
+    // Jika data diskusi tidak ditemukan di database, kembalikan ke halaman diskusi
+    if (!$data_diskusi) {
         header('location: diskusi.php');
         exit();
     }
-}catch(PDOException $er){
+} catch (PDOException $er) {
     echo "terjadi kesalah di sistem silahkan coba lagi";
 }
-
 ?>
 
 <!DOCTYPE html>
