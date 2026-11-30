@@ -481,6 +481,7 @@ body {
   text-decoration: none;
   border-radius: 5px;
 }
+
 .tambah-diskusi a:hover {
   background-color: #415e7b;
 }
@@ -515,7 +516,9 @@ body {
 .tabel-diskusi td a:hover {
   color: #415e7b;
 }
-
+.tengah{
+  text-align: center;
+}
 /* Form Tambah Diskusi */
 .form-tambah-diskusi {
   background-color: white;
