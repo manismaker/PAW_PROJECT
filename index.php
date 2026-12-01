@@ -7,10 +7,10 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-
+    <!-- Memanggil file header dan navbar -->
     <?php include 'includes/header.php'; ?>
     <?php include 'includes/navbar.php'; ?>
-
+    <!-- Bagian banner halaman utama -->
     <div class="content">
 
         <div class="banner">
@@ -21,7 +21,7 @@
 
         
         <div class="informasi-home">
-
+            <!-- Bagian informasi aplikasi dan kategori diskusi -->
             <div class="tentang">
                 <h2>Tentang Aspirasi Daerah</h2>
                 <p>Aspirasi Daerah merupakan platform forum diskusi yang memberikan ruang bagi masyarakat untuk menyampaikan aspirasi, bertukar pendapat, dan membahas berbagai permasalahan terkait kebijakan publik.</p>
@@ -44,9 +44,7 @@
             </div>
 
         </div>
-
-
-
+        <!-- Bagian manfaat bergabung dengan forum Aspirasi Daerah -->
         <div class="diskusi-home">
             <h2>Mengapa Bergabung?</h2>
 
@@ -67,9 +65,8 @@
                 </div>
             </div>
         </div>
-
     </div>
-
+    <!-- Memanggil file footer -->
     <?php include 'includes/footer.php'; ?>
 
     </body>

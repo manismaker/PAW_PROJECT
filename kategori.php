@@ -7,19 +7,18 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<!-- Memanggil file header dan navbar -->
 <?php include 'includes/header.php'; ?>
 <?php include 'includes/navbar.php'; ?>
-
+<!-- Bagian judul dan deskripsi halaman kategori diskusi -->
 <div class="content">
-
     <div class="judul-halaman">
         <h2>Kategori Diskusi</h2>
         <p>Pilih bidang permasalahan yang ingin dibahas dalam forum Aspirasi Daerah.</p>
     </div>
 
     <div class="daftar-kategori halaman-kategori">
-
+        <!-- Bagian daftar kategori beserta penjelasan setiap kategori diskusi -->
         <div class="kartu-kategori">
             <h3>Pendidikan</h3>
             <p>Membahas kualitas pendidikan, fasilitas sekolah, bantuan pendidikan, dan pemerataan akses belajar.</p>
@@ -63,7 +62,7 @@
     </div>
 
 </div>
-
+<!-- Memanggil file footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

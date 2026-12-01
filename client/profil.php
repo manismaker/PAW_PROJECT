@@ -107,7 +107,7 @@ $alamat  = $Data_user['alamat'] ?? '';
         <a href="profil.php">Profil</a>
         <a href="../logout.php">Logout</a>
     </div>
-
+    <!-- Bagian utama halaman profil Client -->
     <div class="content">
         <h2>Profil Saya</h2>
         <p>Kelola informasi akun Anda pada halaman ini.</p>
@@ -120,7 +120,7 @@ $alamat  = $Data_user['alamat'] ?? '';
         <?php if (isset($_GET['status']) && $_GET['status'] === 'sukses'): ?>
             <p class="profil-berhasil">Profil berhasil diperbarui!</p>
         <?php endif; ?>
-
+	<!-- Menampilkan informasi profil pengguna yang sedang login -->
         <div class="informasi-profil">
             <h3>Informasi Profil</h3>
             <table>
@@ -151,7 +151,7 @@ $alamat  = $Data_user['alamat'] ?? '';
                 </tr>
             </table>
         </div>
-
+        <!-- Form untuk mengubah informasi profil pengguna -->
         <div class="form-profil">
             <h3>Edit Profil</h3>
             <form method="POST" action="profil.php">

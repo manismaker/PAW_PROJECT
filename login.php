@@ -26,7 +26,7 @@ $error = [];
 $username = "";
 $passwd = "";
 
-// ketika sudah pencet login
+// ketika sudah klik login
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $username = $_POST['username'] ?? '';
     $passwd = $_POST['password'] ?? '';
@@ -104,16 +104,18 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-
+        <!-- Memanggil file header dan navbar -->
         <?php include 'includes/header.php'; ?>
         <?php include 'includes/navbar.php'; ?>
-
+        <!-- Menampilkan judul dan informasi halaman login -->
         <div class="content">
             <h2>Login Pengguna</h2>
             <p>Silakan login untuk masuk ke akun Aspirasi Daerah.</p>
 
             <div class="form-login">
+                <!-- Menampilkan pesan error jika proses login gagal -->
                 <span><?= $error1 ?></span>
+                <!-- Form login untuk memasukkan username dan password pengguna -->
                 <form method="POST" action="login.php">
                     <table>
                         <tr>
@@ -138,13 +140,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                         </tr>
                     </table>
                 </form>
-
+                <!-- Menyediakan tautan menuju halaman registrasi akun -->
                 <p>Belum memiliki akun?
                     <a href="register.php">Daftar sekarang</a>
                 </p>
             </div>
         </div>
-
+        <!-- Memanggil file footer -->
         <?php include 'includes/footer.php'; ?>
 
     </body>

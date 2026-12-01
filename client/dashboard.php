@@ -22,16 +22,16 @@ include "../validasi/permission.php";
 </div>
 
 <div class="content">
-
+    <!-- Menampilkan informasi sambutan dan penjelasan dashboard Client -->
     <div class="dashboard-client">
         <h2>Dashboard Client</h2>
         <p>Selamat datang di halaman pengguna Aspirasi Daerah.</p>
         <p>Melalui halaman ini, Anda dapat menyampaikan aspirasi dan mengikuti diskusi mengenai kebijakan publik.</p>
     </div>
-
+    <!-- Menampilkan daftar menu dan fitur yang dapat digunakan Client -->
     <div class="fitur-client">
         <h2>Menu Pengguna</h2>
-
+        <!-- Kumpulan kartu fitur pada dashboard Client -->
         <div class="daftar-fitur">
             <div class="kartu-fitur">
                 <h3>Profil Saya</h3>

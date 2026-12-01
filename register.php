@@ -108,7 +108,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+<!-- Memanggil file header dan navbar -->   
 <?php include 'includes/header.php'; ?>
 <?php include 'includes/navbar.php'; ?>
 
@@ -117,7 +117,7 @@
     <p>Buat akun untuk bergabung dalam forum Aspirasi Daerah.</p>
 
     <span class="profil-error"><?= $error1?></span>
-
+    <!-- Form pendaftaran akun pengguna -->
     <div class="form-daftar">
         <form method="POST" action="register.php">
             <table>            
@@ -188,13 +188,13 @@
                 </tr>
             </table>
         </form>
-
+        <!-- Menyediakan tautan menuju halaman login bagi pengguna yang sudah memiliki akun -->
         <p>Sudah memiliki akun?
             <a href="login.php">Login sekarang</a>
         </p>
     </div>
 </div>
-
+<!-- Memanggil file footer -->
 <?php include 'includes/footer.php'; ?>
 
 </body>

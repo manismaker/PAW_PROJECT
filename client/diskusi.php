@@ -2,7 +2,7 @@
 include "../validasi/permission.php";
 include "../config/koneksi.php";
 include "../validasi/validasi_inputan.php";
-
+// Mengambil seluruh data diskusi dan tanggapan dari database
 $semua_diskusi = selectAlldiskusi();
 $semua_respon = selectAllrespon();
 
@@ -33,7 +33,7 @@ $diskusi_saya = getDiskusiByUser($id_user_login);
 <div class="content">
     <h2>Semua Diskusi Warga</h2>
     <p>Daftar aspirasi dan topik diskusi publik yang diajukan oleh warga.</p>
-
+    <!-- Menampilkan tabel seluruh diskusi beserta kategori dan tanggapannya -->
      <div class="tabel-diskusi">
         <table>
             <tr>
@@ -89,11 +89,11 @@ $diskusi_saya = getDiskusiByUser($id_user_login);
 
     <h2>Diskusi Saya</h2>
     <p>Daftar topik diskusi yang telah Anda buat.</p>
-
+    <!-- Tautan menuju halaman untuk membuat diskusi baru -->
     <div class="tambah-diskusi">
         <a href="tambah_diskusi.php?">+ Buat Diskusi Baru</a>
     </div>
-
+    <!-- Menampilkan tabel diskusi milik Client beserta tombol edit -->
     <div class="tabel-diskusi">
         <table>
             <tr>

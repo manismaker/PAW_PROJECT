@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
+// Mengambil data diskusi berdasarkan ID diskusi yang dipilih
 try {
     // Mengambil informasi diskusi, nama kategori/topik, dan nama pengirim
     $statement = $dbc->prepare("SELECT diskusi.*, topik.nama_topik, user.nama 
@@ -77,23 +77,23 @@ try {
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
+<!-- Memanggil file header -->
 <?php include '../includes/header.php'; ?>
-
+<!-- Bagian utama halaman tambah tanggapan -->
 <div class="menu">
     <a href="dashboard.php">Dashboard</a>
     <a href="diskusi.php">Diskusi</a>
     <a href="profil.php">Profil</a>
     <a href="../logout.php">Logout</a>
 </div>
-
+<!-- Bagian utama halaman tambah tanggapan -->
 <div class="content">
 
     <h2>Tambah Tanggapan</h2>
     <p>Berikan tanggapan Anda terhadap diskusi berikut.</p>
 
     <span class="profil-error"><?= $error1 ?></span>
-
+<!-- Menampilkan informasi diskusi yang akan diberikan tanggapan -->
     <div class="informasi-diskusi">
         <h3>Informasi Diskusi</h3>
 
@@ -120,7 +120,7 @@ try {
             </tr>
         </table>
     </div>
-
+    <!-- Form untuk mengisi dan mengirim tanggapan -->
     <div class="form-respon">
         <h3>Tambah Tanggapan</h3>
 
@@ -147,7 +147,7 @@ try {
     </div>
 
 </div>
-
+<!-- Memanggil file footer -->
 <?php include '../includes/footer.php'; ?>
 
 </body>

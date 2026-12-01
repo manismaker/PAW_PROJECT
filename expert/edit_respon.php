@@ -90,7 +90,7 @@ try {
 <body>
 
 <?php include '../includes/header.php'; ?>
-
+<!-- Menampilkan menu navigasi untuk Expert -->
 <div class="menu">
     <a href="dashboard.php">Dashboard</a>
     <a href="diskusi.php">Diskusi</a>
@@ -98,7 +98,7 @@ try {
     
     <a href="../logout.php">Logout</a>
 </div>
-
+<!-- Bagian utama halaman profil Expert -->
 <div class="content">
 
     <h2>Edit Tanggapan</h2>

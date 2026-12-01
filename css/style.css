@@ -16,6 +16,7 @@ body {
   text-align: center;
   padding: 10px;
 }
+/* Judul dan deskripsi header */
 .header h1 {
   margin: 5px;
   font-size: 30px;
@@ -92,6 +93,7 @@ body {
   margin-bottom: 25px;
 }
 
+/* Tampilan judul dan deskripsi banner */
 .banner h2 {
   color: #2c3e50;
   font-size: 28px;
@@ -123,6 +125,7 @@ body {
   margin-bottom: 25px;
   align-items: stretch;
 }
+/* Kotak informasi tentang website */
 .tentang {
   background-color: white;
   padding: 20px;
@@ -134,6 +137,7 @@ body {
   text-align: center;
   color: #2c3e50;
 }
+/* Kotak kategori pada homepage */
 .kategori-home {
   background-color: #e3eff1;
   padding: 20px;
@@ -145,10 +149,12 @@ body {
   color: #2c3e50;
   text-align: center;
 }
+/* Daftar kategori pada homepage */
 .list-kategori {
   padding-left: 25px;
   line-height: 2;
 }
+/* Tautan menuju halaman kategori */
 .link-kategori {
   display: inline-block;
   margin-top: 10px;
@@ -170,6 +176,7 @@ body {
   border-radius: 10px;
 }
 
+/* Daftar manfaat website */
 .manfaat {
   display: flex;
   justify-content: center;
@@ -211,6 +218,7 @@ body {
   gap: 15px;
   margin-top: 20px;
 }
+/* Tampilan kartu kategori */
 .kartu-kategori {
   background-color: white;
   width: 28%;
@@ -508,6 +516,7 @@ body {
 .tabel-diskusi tr:nth-child(even) {
   background-color: #f2f2f9;
 }
+/* Tombol Tanggapan Expert */
 .tabel-diskusi td a {
   color: #2c3e50;
   text-decoration: none;

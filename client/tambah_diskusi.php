@@ -39,9 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan'])) {
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
+<!-- Memanggil file header -->
 <?php include '../includes/header.php'; ?>
-
+<!-- Menampilkan menu navigasi untuk Client -->
 <div class="menu">
     <a href="dashboard.php">Dashboard</a>
     <a href="diskusi.php">Diskusi</a>
@@ -49,12 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan'])) {
     
     <a href="../logout.php">Logout</a>
 </div>
-
+	<!-- Bagian utama halaman tambah diskusi -->
 <div class="content">
 
     <h2>Buat Diskusi Baru</h2>
     <p>Sampaikan aspirasi dan permasalahan yang ingin Anda diskusikan.</p>
-
+    <!-- Form untuk mengisi dan mengirim diskusi baru -->
     <div class="form-tambah-diskusi">
         <span class="profil-error"><?php echo $pesan_error ?></span>
         <form method="POST" action="tambah_diskusi.php">
@@ -69,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan'])) {
                 <tr>
                     <td>Kategori</td>
                     <td>
+                        <!-- Menampilkan pilihan kategori diskusi dari database -->
                         <select name="kategori">
                             <option value="">Pilih Kategori</option>
                             <?php 
@@ -103,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan'])) {
                 </tr>
             </table>
         </form>
-
+        <!-- Tautan untuk kembali ke halaman daftar diskusi -->
         <p class="kembali-diskusi">
             <a href="diskusi.php">Kembali ke Diskusi</a>
         </p>

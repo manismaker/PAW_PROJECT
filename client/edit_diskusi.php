@@ -92,9 +92,9 @@ try {
 
     <h2>Edit Diskusi</h2>
     <p>Perbarui informasi topik diskusi yang telah Anda buat.</p>
-
+    <!-- Menampilkan pesan kesalahan saat proses edit diskusi -->
     <span class="profil-error"><?= $error1?></span>
-
+    <!-- Form untuk mengubah informasi diskusi -->
     <div class="form-tambah-diskusi">
         <form method="POST" action="edit_diskusi.php">
             <input type="hidden" name="id_diskusi" value="<?= $data_diskusi['id_diskusi'] ?>">
@@ -109,6 +109,7 @@ try {
                 <tr>
                     <td>Kategori</td>
                     <td>
+                        <!-- Menampilkan pilihan kategori diskusi dari database -->
                         <select name="kategori">
                             <option value="<?= $data_diskusi['id_topik'] ?>" selected>
                                 <?= htmlspecialchars($data_diskusi['nama_topik']) ?>
@@ -144,7 +145,7 @@ try {
                 </tr>
             </table>
         </form>
-
+        <!-- Tautan untuk kembali ke halaman daftar diskusi -->
         <p class="kembali-diskusi">
             <a href="diskusi.php">Kembali ke Diskusi Saya</a>
         </p>

@@ -2,7 +2,7 @@
 include "../validasi/permission.php";
 include "../config/koneksi.php";
 include "../validasi/validasi_inputan.php";
-
+// Mengambil seluruh data diskusi, tanggapan, dan tanggapan milik Expert yang sedang login
 $semua_diskusi = selectAlldiskusi();
 $semua_respon = selectAllrespon();
 $id_user_login = $_SESSION['id'] ?? ($_SESSION['user_id'] ?? ($_SESSION['id_user'] ?? 0));
@@ -27,12 +27,12 @@ $respon_saya = getResponByUser($id_user_login);
     <a href="profil.php">Profil</a>
     <a href="../logout.php">Logout</a>
 </div>
-
+<!-- Bagian utama halaman daftar diskusi dan tanggapan Expert -->
 <div class="content">
 
     <h2>Daftar Diskusi</h2>
     <p>Lihat berbagai topik aspirasi masyarakat dan berikan tanggapan yang bermanfaat.</p>
-
+    <!-- Menampilkan seluruh diskusi masyarakat beserta tanggapan yang diberikan Expert -->
     <div class="tabel-diskusi">
             <table>
             <tr>
@@ -89,10 +89,10 @@ $respon_saya = getResponByUser($id_user_login);
     </div>
 
     <hr>
-
+    <!-- Bagian daftar tanggapan yang telah dibuat oleh Expert yang sedang login -->
     <h2>Respon Saya</h2>
     <p>Daftar respon diskusi yang telah Anda buat.</p>
-
+    <!-- Menampilkan tabel tanggapan milik Expert beserta tombol edit -->
     <div class="tabel-diskusi">
         <table>
             <tr>
